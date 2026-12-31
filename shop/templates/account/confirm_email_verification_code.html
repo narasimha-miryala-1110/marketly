@@ -1,0 +1,32 @@
+{% extends "shop/base.html" %}
+{% block title %}Verify email · Marketly{% endblock %}
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card stack">
+      <h1>Enter your verification code</h1>
+      <p class="lede">We sent a 6-digit code to <strong>{{ email }}</strong>. It expires in 10 minutes.</p>
+      {% if email_otp_console %}
+        <p class="note">Local mode: the OTP is printed instantly in the terminal running the Marketly server.</p>
+      {% endif %}
+      <form method="post" class="stack">
+        {% csrf_token %}
+        {% if verify_form.non_field_errors %}
+          <div class="note">{{ verify_form.non_field_errors }}</div>
+        {% endif %}
+        <p>
+          <label for="{{ verify_form.code.id_for_label }}">One-time code</label>
+          {{ verify_form.code }}
+          {{ verify_form.code.errors }}
+        </p>
+        <button class="btn" type="submit" name="action" value="verify">Verify email</button>
+      </form>
+      {% if can_resend %}
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="resend">
+          <button class="btn secondary" type="submit">Send a new code</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

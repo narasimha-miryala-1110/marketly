@@ -1,0 +1,8 @@
+{% extends "shop/base.html" %}
+{% block title %}Order confirmed · Marketly{% endblock %}
+{% block content %}
+  <h1>Thank you</h1>
+  <p>Order #{{ order.pk }} is {{ order.get_status_display|lower }}.</p>
+  <p class="price">Total ${{ order.total }}</p>
+  <a class="btn" href="{% url 'shop:orders' %}">View orders</a>
+{% endblock %}

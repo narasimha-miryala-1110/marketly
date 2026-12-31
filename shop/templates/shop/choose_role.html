@@ -1,0 +1,19 @@
+{% extends "shop/base.html" %}
+{% block title %}Choose role · Marketly{% endblock %}
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card role-card">
+      <h1>How will you use Marketly?</h1>
+      <p class="lede">Pick Buyer, Seller, or Owner to continue.</p>
+      <form method="post" class="stack">
+        {% csrf_token %}
+        <div class="role-grid">
+          <label><input type="radio" name="role" value="buyer" required> <strong>Buyer</strong><br><span class="muted">Search the feed, add products to your cart, and check out securely.</span></label>
+          <label><input type="radio" name="role" value="seller"> <strong>Seller</strong><br><span class="muted">List products with your price. The owner reviews each listing before it goes live.</span></label>
+          <label><input type="radio" name="role" value="owner"> <strong>Owner</strong><br><span class="muted">Review listings, set live prices, and monitor sales across the marketplace.</span></label>
+        </div>
+        <button class="btn" type="submit">Continue</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

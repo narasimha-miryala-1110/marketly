@@ -1,0 +1,47 @@
+{% extends "shop/base.html" %}
+{% block title %}Shop · Marketly{% endblock %}
+{% block content %}
+  <h1>Shop approved products</h1>
+  <p class="lede">Every listing is reviewed by the owner before it appears in the feed.</p>
+  <form class="filters" method="get">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search products">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for category in categories %}
+        <option value="{{ category.slug }}" {% if category_slug == category.slug %}selected{% endif %}>{{ category.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="max_price">
+      <option value="">Any price</option>
+      <option value="40" {% if max_price == "40" %}selected{% endif %}>Under $40</option>
+      <option value="75" {% if max_price == "75" %}selected{% endif %}>Under $75</option>
+      <option value="150" {% if max_price == "150" %}selected{% endif %}>Under $150</option>
+    </select>
+    <button class="btn" type="submit">Filter</button>
+  </form>
+  <div class="pills">
+    <a class="pill {% if not category_slug %}active{% endif %}" href="?{% if query %}q={{ query|urlencode }}{% endif %}{% if max_price %}{% if query %}&{% endif %}max_price={{ max_price }}{% endif %}">All</a>
+    {% for category in categories %}
+      <a class="pill {% if category_slug == category.slug %}active{% endif %}" href="?category={{ category.slug }}{% if query %}&q={{ query|urlencode }}{% endif %}{% if max_price %}&max_price={{ max_price }}{% endif %}">{{ category.name }}</a>
+    {% endfor %}
+  </div>
+  <div class="grid">
+    {% for product in products %}
+      <article class="card">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.title }}">
+        {% else %}
+          <div class="placeholder"></div>
+        {% endif %}
+        <div class="body">
+          <strong>{{ product.title }}</strong>
+          <div class="price">${{ product.live_price }}</div>
+          <div class="muted">{{ product.seller.display_name }} · {{ product.category.name }}</div>
+          <a class="btn secondary" href="{% url 'shop:product_detail' product.pk %}">View product</a>
+        </div>
+      </article>
+    {% empty %}
+      <p>No published products yet. Sellers can list items, and the owner publishes them after review.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

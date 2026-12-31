@@ -1,0 +1,11 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ title }} · Marketly{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  <p class="lede">Your proposed price is reviewed by the owner before the product goes live.</p>
+  <form method="post" enctype="multipart/form-data" class="panel stack" style="padding:24px; max-width:640px;">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Submit for review</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "shop/base.html" %}
+{% block title %}Sign in · Marketly{% endblock %}
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card stack">
+      <h1>Welcome back</h1>
+      {% if user.is_authenticated %}
+        <p class="lede">{{ user.email }} stays signed in. Add another account to switch between buyer, seller, and owner without signing the first one out.</p>
+      {% else %}
+        <p class="lede">Sign in to shop, sell, or manage the marketplace.</p>
+      {% endif %}
+      <form method="post" class="stack">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="note">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% for field in form %}
+          <p>
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+            {% if field.help_text %}<span class="muted">{{ field.help_text }}</span>{% endif %}
+          </p>
+        {% endfor %}
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+      <p><a href="{% url 'account_reset_password' %}">Forgot password?</a></p>
+      <p>New here? <a href="{% url 'account_signup' %}">Create an account</a></p>
+    </div>
+  </div>
+{% endblock %}

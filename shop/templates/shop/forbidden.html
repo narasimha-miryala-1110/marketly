@@ -1,0 +1,7 @@
+{% extends "shop/base.html" %}
+{% block title %}Access denied · Marketly{% endblock %}
+{% block content %}
+  <h1>Access denied</h1>
+  <p class="lede">You do not have access to this page.</p>
+  <p><a class="btn" href="{% url 'shop:home' %}">Back to shop</a></p>
+{% endblock %}

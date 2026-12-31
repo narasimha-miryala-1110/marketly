@@ -1,0 +1,24 @@
+{% extends "shop/base.html" %}
+{% block title %}Pending approvals · Marketly{% endblock %}
+{% block content %}
+  <h1>Products waiting to enter the market</h1>
+  <p class="lede">Keep the seller price or overwrite it before publishing.</p>
+  {% for product in products %}
+    <section class="panel stack" style="padding:24px; margin-bottom:16px;">
+      <h2>{{ product.title }}</h2>
+      <p class="muted">Seller: {{ product.seller.display_name }} · Proposed price: ${{ product.proposed_price }} · Stock: {{ product.stock }}</p>
+      <p>{{ product.description }}</p>
+      <form method="post" action="{% url 'shop:owner_approve' product.pk %}" class="row">
+        {% csrf_token %}
+        <label>Live price <input type="number" step="0.01" name="live_price" value="{{ product.proposed_price }}"></label>
+        <button class="btn" type="submit">Approve and publish</button>
+      </form>
+      <form method="post" action="{% url 'shop:owner_reject' product.pk %}">
+        {% csrf_token %}
+        <button class="btn danger" type="submit">Reject</button>
+      </form>
+    </section>
+  {% empty %}
+    <p>No products are waiting for review.</p>
+  {% endfor %}
+{% endblock %}

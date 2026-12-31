@@ -1,0 +1,18 @@
+{% extends "shop/base.html" %}
+{% block title %}Checkout · Marketly{% endblock %}
+{% block content %}
+  <h1>Checkout</h1>
+  {% if stripe_missing %}
+    <p class="note">Stripe test keys are missing. Add STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY to .env, then restart the server. Use card 4242 4242 4242 4242 in test mode.</p>
+  {% endif %}
+  <table class="table">
+    {% for item in items %}
+      <tr><td>{{ item.product.title }}</td><td>{{ item.quantity }}</td><td>${{ item.line_total }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="price">Order total ${{ cart.total }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn" type="submit" {% if stripe_missing %}disabled{% endif %}>Pay with Stripe</button>
+  </form>
+{% endblock %}

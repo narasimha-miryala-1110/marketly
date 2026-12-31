@@ -1,0 +1,28 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ product.title }} · Marketly{% endblock %}
+{% block content %}
+  <div class="detail">
+    <div>
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+      {% else %}
+        <div class="placeholder"></div>
+      {% endif %}
+    </div>
+    <div class="stack">
+      <p class="muted">{{ product.category.name }} · Sold by {{ product.seller.display_name }}</p>
+      <h1>{{ product.title }}</h1>
+      <div class="price">${{ product.live_price }}</div>
+      <p>{{ product.description }}</p>
+      <p class="muted">{{ product.stock }} in stock · owner-approved price</p>
+      {% if user.is_authenticated and user.role == "buyer" %}
+        <form method="post" action="{% url 'shop:cart_add' product.pk %}">
+          {% csrf_token %}
+          <button class="btn" type="submit">Add to cart</button>
+        </form>
+      {% elif not user.is_authenticated %}
+        <a class="btn" href="{% url 'account_login' %}">Sign in to buy</a>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

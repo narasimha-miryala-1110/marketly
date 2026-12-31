@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Marketly{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'shop/app.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'shop:home' %}">Marketly</a>
+    <nav>
+      <a href="{% url 'shop:home' %}">Shop</a>
+      {% if user.is_authenticated %}
+        {% if user.role == "buyer" %}
+          <a href="{% url 'shop:orders' %}">Orders</a>
+          <a href="{% url 'shop:cart' %}">Cart{% if cart_count %} ({{ cart_count }}){% endif %}</a>
+        {% elif user.role == "seller" %}
+          <a href="{% url 'shop:seller_dashboard' %}">Seller</a>
+        {% elif user.role == "owner" %}
+          <a href="{% url 'shop:owner_dashboard' %}">Owner</a>
+          <a href="{% url 'shop:owner_pending' %}">Approvals</a>
+        {% endif %}
+        <span class="account-chip" title="{{ user.email }}">{{ user.email }}{% if user.role %} · {{ user.get_role_display }}{% endif %}</span>
+        {% if other_signed_in_accounts %}
+          <details class="account-switch">
+            <summary>Switch account</summary>
+            <div class="account-menu">
+              {% for account in other_signed_in_accounts %}
+                <form method="post" action="{% url 'shop:switch_account' account.pk %}">
+                  {% csrf_token %}
+                  <button class="linkish" type="submit">{{ account.email }}{% if account.role %} · {{ account.get_role_display }}{% endif %}</button>
+                </form>
+              {% endfor %}
+            </div>
+          </details>
+        {% endif %}
+        <a href="{% url 'account_login' %}">Add account</a>
+        <button class="linkish" type="submit" form="logout-form">Sign out</button>
+      {% else %}
+        <a class="btn ghost" href="{% url 'account_login' %}">Sign in</a>
+        <a class="btn" href="{% url 'account_signup' %}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="page">
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <p class="flash {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">Marketly · local marketplace for buyers, sellers, and owners</footer>
+  {% if user.is_authenticated %}
+    <form id="logout-form" method="post" action="{% url 'account_logout' %}">
+      {% csrf_token %}
+    </form>
+  {% endif %}
+</body>
+</html>

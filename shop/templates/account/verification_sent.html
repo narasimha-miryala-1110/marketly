@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}
+{% block title %}Verify email · Marketly{% endblock %}
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card stack">
+      <h1>Check your email</h1>
+      <p class="lede">We sent a one-time code to verify your account.</p>
+      {% if email_otp_console %}
+        <p class="note">Local mode: the OTP is printed instantly in the terminal running the Marketly server.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

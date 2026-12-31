@@ -1,0 +1,30 @@
+{% extends "shop/base.html" %}
+{% block title %}Cart · Marketly{% endblock %}
+{% block content %}
+  <h1>Your cart</h1>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.product.title }}</td>
+          <td>${{ item.product.price }}</td>
+          <td>
+            <form method="post" action="{% url 'shop:cart_update' item.pk %}" class="row">
+              {% csrf_token %}
+              <input type="number" name="quantity" min="0" value="{{ item.quantity }}" style="width:80px">
+              <button class="btn secondary" type="submit">Update</button>
+            </form>
+          </td>
+          <td>${{ item.line_total }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4">Your cart is empty.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="price">Subtotal ${{ cart.total }}</p>
+  {% if items %}
+    <a class="btn" href="{% url 'shop:checkout' %}">Checkout</a>
+  {% endif %}
+{% endblock %}

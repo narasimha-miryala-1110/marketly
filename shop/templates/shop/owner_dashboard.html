@@ -1,0 +1,80 @@
+{% extends "shop/base.html" %}
+{% block title %}Owner · Marketly{% endblock %}
+{% block content %}
+  <h1>Owner dashboard</h1>
+  <div class="stats">
+    <div class="stat"><strong>${{ sold_total }}</strong><span class="muted">Sold</span></div>
+    <div class="stat"><strong>{{ order_count }}</strong><span class="muted">Paid orders</span></div>
+    <div class="stat"><strong>{{ pending_count }}</strong><span class="muted">Waiting to publish</span></div>
+    <div class="stat"><strong>{{ live_count }}</strong><span class="muted">Live products</span></div>
+  </div>
+  <p><a class="btn" href="{% url 'shop:owner_pending' %}">Review pending products</a></p>
+  <h2>Waiting to publish</h2>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Seller</th><th>Proposed</th></tr></thead>
+    <tbody>
+      {% for product in pending_products %}
+        <tr>
+          <td>{{ product.title }}</td>
+          <td>{{ product.seller.email }}</td>
+          <td>${{ product.proposed_price }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3">No products are waiting for review.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h2>Recent sales</h2>
+  <table class="table">
+    <thead><tr><th>Order</th><th>Buyer</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for order in recent_orders %}
+        <tr><td>#{{ order.pk }}</td><td>{{ order.buyer.email }}</td><td>${{ order.total }}</td><td>{{ order.get_status_display }}</td></tr>
+      {% empty %}
+        <tr><td colspan="4">No paid orders yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h2>Sold items</h2>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Seller</th><th>Qty</th><th>Line total</th><th>Order</th></tr></thead>
+    <tbody>
+      {% for item in sold_items %}
+        <tr>
+          <td>{{ item.title }}</td>
+          <td>{{ item.seller.email }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>${{ item.line_total }}</td>
+          <td>#{{ item.order_id }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">No sold items yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h2>Live catalog</h2>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Seller</th><th>Live price</th><th></th></tr></thead>
+    <tbody>
+      {% for product in live_products %}
+        <tr>
+          <td>{{ product.title }}</td>
+          <td>{{ product.seller.email }}</td>
+          <td>
+            <form method="post" action="{% url 'shop:owner_update_price' product.pk %}" class="row">
+              {% csrf_token %}
+              <input type="number" step="0.01" name="live_price" value="{{ product.live_price }}" style="width:110px">
+              <button class="btn secondary" type="submit">Update</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="{% url 'shop:owner_unpublish' product.pk %}">
+              {% csrf_token %}
+              <button class="btn danger" type="submit">Unpublish</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
