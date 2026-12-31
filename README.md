@@ -55,17 +55,13 @@ py -3.12 -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 4. Confirm the environment file
-
-This repo includes `.env` for local development. Django reads it on startup.
-
-If `.env` is missing, create it from the example:
+### 4. Create the environment file
 
 ```bash
 cp .env.example .env
 ```
 
-Keep real Stripe, SMTP, and Google secrets out of a public copy of `.env`. The committed file is only for local placeholders.
+Django reads `.env` on startup. Keep real Stripe, SMTP, and Google secrets in your local `.env` only.
 
 ### 5. Create the database
 

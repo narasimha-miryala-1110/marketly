@@ -35,8 +35,8 @@ The site is at http://127.0.0.1:8000. On this Mac, Desktop paths can fail under 
 ## Working rules
 
 - Do not recreate demo accounts. Users sign up with real emails.
-- `.env` is currently tracked for local placeholders. Do not add live Stripe, SMTP, or Google secrets to the public repo.
-- Keep `.venv/`, `db.sqlite3`, and `media/` out of git.
+- Do not commit `.env`. Copy `.env.example` to `.env` for local setup.
+- Keep `.venv/`, `.env`, `db.sqlite3`, and `media/` out of git.
 - After UI changes, verify the affected pages in the browser.
 - Run `python manage.py test shop` after auth, cart, checkout, or approval changes.
 
